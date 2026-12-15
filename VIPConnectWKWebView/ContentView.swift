@@ -13,6 +13,9 @@ struct ContentView: View {
     @State private var message = ""
     /// The patron for the next session: one already enrolled, or a new one who enrolls in the session.
     @State private var patronType: PatronType = .existing
+    /// For an existing patron: a test SSN Pavilion gave you. Empty uses the built-in test patron.
+    /// Masked, never logged and never saved.
+    @State private var testSSN = ""
 
     var body: some View {
         VStack(spacing: 24) {
@@ -24,6 +27,15 @@ struct ContentView: View {
             }
             .pickerStyle(.segmented)
             .disabled(isLoading)
+            .onChange(of: patronType) { _ in testSSN = "" }
+            if patronType == .existing {
+                // The test SSN only applies to an existing patron; a new patron gets a generated test ID number.
+                SecureField("Test SSN (optional)", text: $testSSN)
+                    .keyboardType(.numberPad)
+                    .multilineTextAlignment(.center)
+                    .textFieldStyle(.roundedBorder)
+                    .disabled(isLoading)
+            }
             Button("Launch VIP Connect") {
                 Task { await launch() }
             }
@@ -59,7 +71,7 @@ struct ContentView: View {
         isLoading = true
         defer { isLoading = false }
         do {
-            let sessionId = try await OperatorServer.getPatronSession(patronType: patronType, transactionType: "deposit")
+            let sessionId = try await OperatorServer.getPatronSession(patronType: patronType, transactionType: "deposit", testSSN: testSSN)
             message = ""
             session = VIPConnectSession(url: OperatorServer.createPatronSessionUrl(transactionType: "deposit", sessionId: sessionId))
         } catch {

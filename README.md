@@ -2,6 +2,11 @@
 
 This repository contains a sample application that hosts the VIP Connect SDK in a `WKWebView`.
 
+> **Use `ASWebAuthenticationSession` instead if you can.** Pavilion recommends the
+> [VIP-Connect-iOS-Example](https://github.com/PavilionPay/VIP-Connect-iOS-Example) sample for every app. This sample exists only for apps
+> that cannot use a browser session, and it carries the limits listed below. Apart from the view that hosts VIP Connect, the two samples are
+> the same: the same calls to Pavilion's API and the same VIP Connect url and parameters (`OperatorServer.swift` is identical in both).
+
 More instructions about the VIP Connect SDK can be found in our [main documentation](https://developer.vippreferred.com/).
 
 ## Choose your host first
@@ -9,14 +14,14 @@ More instructions about the VIP Connect SDK can be found in our [main documentat
 | Host | Sample | When to use it |
 |---|---|---|
 | `ASWebAuthenticationSession` | [VIP-Connect-iOS-Example](https://github.com/PavilionPay/VIP-Connect-iOS-Example) | **Recommended.** Works with both bank-connection providers |
-| `WKWebView` | This repository | Only if your app must keep VIP Connect inside its own view, and only for operators on Finicity |
+| `WKWebView` | This repository | **Not recommended.** Only if your app cannot use a browser session. Tested with Finicity only |
 
 Read these limits before you choose a `WKWebView`:
 
-- **Finicity only.** Pavilion connects bank accounts through Finicity or Plaid, and your operator is configured for one of them. Plaid
-  says "Using webviews to present Link is deprecated" ([Plaid](https://plaid.com/docs/link/webview/)), and VIP Connect's Plaid flow in a
-  WebView needs native code that this sample does not have. If your operator is on Plaid, use the `ASWebAuthenticationSession` sample.
-  Ask your Pavilion Payments representative which provider your operator uses.
+- **Plaid is not tested in a WebView.** Pavilion connects bank accounts through Finicity or Plaid, and your operator is configured for one of
+  them. Like the other sample, this one passes the bank-return link as both `finicityRedirectUrl` and `plaidRedirectUrl`, but only Finicity
+  has been tested here. Plaid says "Using webviews to present Link is deprecated" ([Plaid](https://plaid.com/docs/link/webview/)). If your
+  operator is on Plaid, use the `ASWebAuthenticationSession` sample. Ask your Pavilion Payments representative which provider your operator uses.
 - **Bank sign-in in WebViews.** Mastercard (Finicity) says the bank's OAuth sign-in should open in a secure container "as we don't support
   WebViews for OAuth process" ([Mastercard](https://developer.mastercard.com/open-finance-us/documentation/connect/integrating/non-sdk/non-sdk-ios/)),
   and some banks restrict sign-in from WebViews. This sample has been tested with Finicity's test bank only (see [What was tested](#what-was-tested)).
@@ -58,7 +63,8 @@ there. The project uses them for:
 
 - **The bundle ID and team** used to sign the app.
 - **The Associated Domains entitlement**, `applinks:<VIP_BANK_RETURN_HOST>`, in `VIPConnectWKWebView.entitlements`.
-- **`finicityRedirectUrl`**, added to the VIP Connect url in `OperatorServer.swift` (`createPatronSessionUrl`).
+- **`finicityRedirectUrl` and `plaidRedirectUrl`**, both set to the bank-return link and added to the VIP Connect url in `OperatorServer.swift`
+  (`createPatronSessionUrl`). VIP Connect uses the one that matches your operator's provider and ignores the other.
 
 Then register the link:
 
@@ -80,10 +86,10 @@ Then register the link:
 
    See Apple's [Supporting associated domains](https://developer.apple.com/documentation/xcode/supporting-associated-domains).
 2. **Turn on Associated Domains** for your app ID in your Apple Developer account. With automatic signing, Xcode does this when it signs the app.
-3. **Give each build its own path.** If two installed apps claim the same path on the same domain, iOS opens only one of them, and it may
+3. **Give the link to your Pavilion Payments representative.** Plaid only accepts links that have been registered with it, and Pavilion does
+   that registration. Finicity needs no registration.
+4. **Give each build its own path.** If two installed apps claim the same path on the same domain, iOS opens only one of them, and it may
    not be yours. This includes your own test and production builds.
-
-Finicity needs no registration of the link. Your Pavilion Payments representative does not need to set anything up for it.
 
 ## How a session ends
 
@@ -112,7 +118,7 @@ The sample creates a real session on your operator with fixed test data, so it n
   from a bank's app.
 - An Apple developer account.
 - From [operator setup](https://developer.vippreferred.com/Onboarding/operator-setup): your operator's **JWT Secret** and **JWT Issuer**,
-  for the `cert` test environment, where operators test. Your operator must be on Finicity.
+  for the `cert` test environment, where operators test. This sample has been tested with operators on Finicity only.
 - A test patron that exists for your operator, or the **New patron** switch (see [The test patron](#the-test-patron)).
 
 ### Steps
@@ -139,6 +145,7 @@ The sample creates a real session on your operator with fixed test data, so it n
 | "Build Environment variables not set" | `Secret`, `Issuer` or `Environment` is empty in `BuildEnvironmentVariables.plist` |
 | "Operator token invalid" | The API rejected the operator token (HTTP 401 or 403). Check `Secret`, `Issuer` and `Environment` |
 | "Session could not be created" | The API rejected the request for another reason. The Xcode console shows the HTTP status and the API's response. With **Existing patron**, check that the test patron exists for your operator |
+| "No enrolled patron was found for that test SSN" | The account lookup found no patron for that SSN for your operator in this environment. Check the SSN, and that it was issued for this environment |
 | The app closes when you tap the launch button | `Secret` is not a valid Base64 string |
 | After approving in the bank's app, the patron stays in the bank's app | The Universal Link is not working: check the three values match your association file, and that it is served at `/.well-known/apple-app-site-association` |
 | A "404 Not Found" page after the bank sign-in | `VIP_BANK_RETURN_HOST` or `VIP_BANK_RETURN_PATH` differs from the link VIP Connect was given |
@@ -147,9 +154,14 @@ The sample creates a real session on your operator with fixed test data, so it n
 
 The switch above the launch button picks the patron for the next session:
 
-- **Existing patron** (the default): one fixed, existing patron, in `patronTransactionData` in `OperatorServer.swift`. The session is created
-  with [`patronsession/existing`](https://developer.vippreferred.com/Resources/API%20Library/patron-session-existing), so the patron must already
-  exist for your operator. If it does not, replace the values with a patron of your own, or use **New patron**.
+- **Existing patron** (the default): a patron who is already enrolled. The session is created with
+  [`patronsession/existing`](https://developer.vippreferred.com/Resources/API%20Library/patron-session-existing).
+  - Leave **Test SSN** empty to use the built-in test patron, in `ExistingPatron.builtIn` in `OperatorServer.swift`. It must exist for your
+    operator; if it does not, replace its values with a patron of your own.
+  - Or enter a test SSN that Pavilion gave you for a patron pre-loaded in the test environment. The sample finds that patron with an
+    [account lookup](https://developer.vippreferred.com/Resources/API%20Library/account-lookup) (`IdType` `SS`) and creates the session with
+    the VIP card number and date of birth it returns. The field is masked, and the SSN is never logged or saved. In your own app, run the
+    lookup on your backend, never in the app.
 - **New patron**: a patron VIP Preferred hasn't seen, who enrolls in the session. The sample makes a different one every time, with a new
   `patronID` and a made-up test ID number (`5555` followed by five random digits), and creates the session with
   [`patronsession/new`](https://developer.vippreferred.com/Resources/API%20Library/patron-session-new). Use it to go through enrollment and link a
