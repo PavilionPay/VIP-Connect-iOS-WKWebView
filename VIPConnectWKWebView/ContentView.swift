@@ -11,11 +11,19 @@ struct ContentView: View {
     @State private var session: VIPConnectSession?
     @State private var isLoading = false
     @State private var message = ""
+    /// The patron for the next session: one already enrolled, or a new one who enrolls in the session.
+    @State private var patronType: PatronType = .existing
 
     var body: some View {
         VStack(spacing: 24) {
             Text("VIP Connect WKWebView Sample")
                 .font(.title2)
+            Picker("Patron", selection: $patronType) {
+                Text("Existing patron").tag(PatronType.existing)
+                Text("New patron").tag(PatronType.new)
+            }
+            .pickerStyle(.segmented)
+            .disabled(isLoading)
             Button("Launch VIP Connect") {
                 Task { await launch() }
             }
@@ -51,7 +59,7 @@ struct ContentView: View {
         isLoading = true
         defer { isLoading = false }
         do {
-            let sessionId = try await OperatorServer.getPatronSession(transactionType: "deposit")
+            let sessionId = try await OperatorServer.getPatronSession(patronType: patronType, transactionType: "deposit")
             message = ""
             session = VIPConnectSession(url: OperatorServer.createPatronSessionUrl(transactionType: "deposit", sessionId: sessionId))
         } catch {

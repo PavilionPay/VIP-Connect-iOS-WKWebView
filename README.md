@@ -113,7 +113,7 @@ The sample creates a real session on your operator with fixed test data, so it n
 - An Apple developer account.
 - From [operator setup](https://developer.vippreferred.com/Onboarding/operator-setup): your operator's **JWT Secret** and **JWT Issuer**,
   for the `cert` test environment, where operators test. Your operator must be on Finicity.
-- A test patron that exists for your operator (see [The test patron](#the-test-patron)).
+- A test patron that exists for your operator, or the **New patron** switch (see [The test patron](#the-test-patron)).
 
 ### Steps
 
@@ -137,16 +137,26 @@ The sample creates a real session on your operator with fixed test data, so it n
 | What you see | Cause |
 |---|---|
 | "Build Environment variables not set" | `Secret`, `Issuer` or `Environment` is empty in `BuildEnvironmentVariables.plist` |
-| "Operator token invalid" | The API rejected the request. Check `Secret`, `Issuer` and `Environment`, and that the test patron exists for your operator |
+| "Operator token invalid" | The API rejected the operator token (HTTP 401 or 403). Check `Secret`, `Issuer` and `Environment` |
+| "Session could not be created" | The API rejected the request for another reason. The Xcode console shows the HTTP status and the API's response. With **Existing patron**, check that the test patron exists for your operator |
 | The app closes when you tap the launch button | `Secret` is not a valid Base64 string |
 | After approving in the bank's app, the patron stays in the bank's app | The Universal Link is not working: check the three values match your association file, and that it is served at `/.well-known/apple-app-site-association` |
 | A "404 Not Found" page after the bank sign-in | `VIP_BANK_RETURN_HOST` or `VIP_BANK_RETURN_PATH` differs from the link VIP Connect was given |
 
 ### The test patron
 
-The sample creates a session for one fixed, existing patron, in `patronTransactionData` in `OperatorServer.swift`. The session is created with
-[`patronsession/existing`](https://developer.vippreferred.com/Resources/API%20Library/patron-session-existing), so the patron must already exist
-for your operator. If it does not, replace the values with a patron of your own. The same function sets a 10.00 deposit, a new
+The switch above the launch button picks the patron for the next session:
+
+- **Existing patron** (the default): one fixed, existing patron, in `patronTransactionData` in `OperatorServer.swift`. The session is created
+  with [`patronsession/existing`](https://developer.vippreferred.com/Resources/API%20Library/patron-session-existing), so the patron must already
+  exist for your operator. If it does not, replace the values with a patron of your own, or use **New patron**.
+- **New patron**: a patron VIP Preferred hasn't seen, who enrolls in the session. The sample makes a different one every time, with a new
+  `patronID` and a made-up test ID number (`5555` followed by five random digits), and creates the session with
+  [`patronsession/new`](https://developer.vippreferred.com/Resources/API%20Library/patron-session-new). Use it to go through enrollment and link a
+  bank account from scratch. The values are in `newPatronTransactionData` in `OperatorServer.swift`. They are test values for a test environment:
+  your app sends the patron's own details from your backend.
+
+Each function sets a 10.00 deposit, a new
 `transactionID` for every session, `productType` `0` and the `returnURL`.
 
 ## What was tested
@@ -163,7 +173,7 @@ service that holds the secret values and acts as a middle layer between the app 
 
 Before you ship:
 
-- **Move token signing and session creation to your backend.** It holds the operator secret, calls `patronsession/existing`, and returns only the
+- **Move token signing and session creation to your backend.** It holds the operator secret, calls `patronsession/existing` or `patronsession/new`, and returns only the
   session id to the app.
 - **Send real patron and transaction data** in place of the built-in patron and the fixed 10.00 amount.
 - **Use your own `returnURL` scheme and bank-return link.**
