@@ -1,0 +1,347 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		141050E3AEFDAE9C79C3BD21 /* VIPConnectWKWebViewApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A50E64FB6FD80DB7D9B5CCBA /* VIPConnectWKWebViewApp.swift */; };
+		4FE7354816C41E4B042DB514 /* BuildEnvironmentVariables.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3A11A1793BAA9EC36F4E54B3 /* BuildEnvironmentVariables.plist */; };
+		7B18544473D9F57968581988 /* VIPConnectWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 446EB08F0AA904CF9B822CF1 /* VIPConnectWebView.swift */; };
+		D8F2EEDFBD0CEA096B144DF7 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9776FF5E0297F9D683883A29 /* ContentView.swift */; };
+		E6C7BB7B60808B7FB2D11A4B /* OperatorServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B83E9EFE541FB0BDD2B96C2C /* OperatorServer.swift */; };
+		E74C5F2D324E9C3184EC08EB /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E1E263C4FC77A7C29605C89 /* AppConfig.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		2DE262DB0F059B18357492D1 /* VIPConnectWKWebView.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = VIPConnectWKWebView.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3A11A1793BAA9EC36F4E54B3 /* BuildEnvironmentVariables.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = BuildEnvironmentVariables.plist; sourceTree = "<group>"; };
+		446EB08F0AA904CF9B822CF1 /* VIPConnectWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VIPConnectWebView.swift; sourceTree = "<group>"; };
+		533584DFDD5A80F58F9CAA8B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		5E1E263C4FC77A7C29605C89 /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
+		9776FF5E0297F9D683883A29 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		9FA916175B2F68F5989C929E /* VIPConnectWKWebView.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = VIPConnectWKWebView.entitlements; sourceTree = "<group>"; };
+		A50E64FB6FD80DB7D9B5CCBA /* VIPConnectWKWebViewApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VIPConnectWKWebViewApp.swift; sourceTree = "<group>"; };
+		B83E9EFE541FB0BDD2B96C2C /* OperatorServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OperatorServer.swift; sourceTree = "<group>"; };
+		C06CC3CE40C5FA889577C161 /* App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = App.xcconfig; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		1BBD7CAAAA2C9CD6780A33F4 = {
+			isa = PBXGroup;
+			children = (
+				5E72351844547B2D82363FEA /* Config */,
+				5BA30A289F8537431A74249E /* VIPConnectWKWebView */,
+				7641ABE5F07B27638CCAEC83 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		5BA30A289F8537431A74249E /* VIPConnectWKWebView */ = {
+			isa = PBXGroup;
+			children = (
+				5E1E263C4FC77A7C29605C89 /* AppConfig.swift */,
+				3A11A1793BAA9EC36F4E54B3 /* BuildEnvironmentVariables.plist */,
+				9776FF5E0297F9D683883A29 /* ContentView.swift */,
+				533584DFDD5A80F58F9CAA8B /* Info.plist */,
+				B83E9EFE541FB0BDD2B96C2C /* OperatorServer.swift */,
+				446EB08F0AA904CF9B822CF1 /* VIPConnectWebView.swift */,
+				9FA916175B2F68F5989C929E /* VIPConnectWKWebView.entitlements */,
+				A50E64FB6FD80DB7D9B5CCBA /* VIPConnectWKWebViewApp.swift */,
+			);
+			path = VIPConnectWKWebView;
+			sourceTree = "<group>";
+		};
+		5E72351844547B2D82363FEA /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				C06CC3CE40C5FA889577C161 /* App.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		7641ABE5F07B27638CCAEC83 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				2DE262DB0F059B18357492D1 /* VIPConnectWKWebView.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		284A02043EAF882CF0192B59 /* VIPConnectWKWebView */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3AE8ADAF21D98B2F69A43A62 /* Build configuration list for PBXNativeTarget "VIPConnectWKWebView" */;
+			buildPhases = (
+				8083C7B8C9AE486B6A655BB1 /* Sources */,
+				D3079184B0541A873CAC1F05 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = VIPConnectWKWebView;
+			packageProductDependencies = (
+			);
+			productName = VIPConnectWKWebView;
+			productReference = 2DE262DB0F059B18357492D1 /* VIPConnectWKWebView.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		89FF65E8A79C12145312D767 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					284A02043EAF882CF0192B59 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = F4DF446E02628450C57297BB /* Build configuration list for PBXProject "VIPConnectWKWebView" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 1BBD7CAAAA2C9CD6780A33F4;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 7641ABE5F07B27638CCAEC83 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				284A02043EAF882CF0192B59 /* VIPConnectWKWebView */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D3079184B0541A873CAC1F05 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4FE7354816C41E4B042DB514 /* BuildEnvironmentVariables.plist in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8083C7B8C9AE486B6A655BB1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E74C5F2D324E9C3184EC08EB /* AppConfig.swift in Sources */,
+				D8F2EEDFBD0CEA096B144DF7 /* ContentView.swift in Sources */,
+				E6C7BB7B60808B7FB2D11A4B /* OperatorServer.swift in Sources */,
+				141050E3AEFDAE9C79C3BD21 /* VIPConnectWKWebViewApp.swift in Sources */,
+				7B18544473D9F57968581988 /* VIPConnectWebView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		587473097BA193BCA72B14B7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = VIPConnectWKWebView/VIPConnectWKWebView.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = VIPConnectWKWebView/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "VIP WKWebView";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		9EF4F001E77EABABBE022DE9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C06CC3CE40C5FA889577C161 /* App.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		C0CBF047698F59500243DF70 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C06CC3CE40C5FA889577C161 /* App.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		D4AEE997E965EE43BB95B6BD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = VIPConnectWKWebView/VIPConnectWKWebView.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = VIPConnectWKWebView/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "VIP WKWebView";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3AE8ADAF21D98B2F69A43A62 /* Build configuration list for PBXNativeTarget "VIPConnectWKWebView" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				587473097BA193BCA72B14B7 /* Debug */,
+				D4AEE997E965EE43BB95B6BD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F4DF446E02628450C57297BB /* Build configuration list for PBXProject "VIPConnectWKWebView" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C0CBF047698F59500243DF70 /* Debug */,
+				9EF4F001E77EABABBE022DE9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 89FF65E8A79C12145312D767 /* Project object */;
+}
