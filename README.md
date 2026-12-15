@@ -112,20 +112,20 @@ The sample creates a real session on your operator with fixed test data, so it n
   from a bank's app.
 - An Apple developer account.
 - From [operator setup](https://developer.vippreferred.com/Onboarding/operator-setup): your operator's **JWT Secret** and **JWT Issuer**,
-  and the name of the test environment your operator is in (such as `cert`). Your operator must be on Finicity.
+  for the `cert` test environment, where operators test. Your operator must be on Finicity.
 - A test patron that exists for your operator (see [The test patron](#the-test-patron)).
 
 ### Steps
 
 1. Clone this repository and open `VIPConnectWKWebView.xcodeproj` in Xcode.
 2. Set your bundle ID, team and bank-return link, and publish your association file, as in [Configure your app](#configure-your-app).
-3. Open `VIPConnectWKWebView/BuildEnvironmentVariables.plist` and fill in the three fields:
+3. Open `VIPConnectWKWebView/BuildEnvironmentVariables.plist` and fill in `Secret` and `Issuer`. `Environment` is already set to `cert`:
 
    | Field | Value |
    |---|---|
    | `Secret` | Your operator's JWT Secret, exactly as provided (a Base64 string) |
    | `Issuer` | Your operator's JWT Issuer |
-   | `Environment` | The test environment name, such as `cert`. The app calls `https://<Environment>.api-gaming.paviliononline.io/sdk` |
+   | `Environment` | `cert` (already filled in). The app calls `https://<Environment>.api-gaming.paviliononline.io/sdk` |
 
    Do not commit this file with your values in it.
 4. If you are not using the built-in test patron, replace its values in `OperatorServer.swift`.
@@ -136,7 +136,7 @@ The sample creates a real session on your operator with fixed test data, so it n
 
 | What you see | Cause |
 |---|---|
-| "Build Environment variables not set" | `Environment` is empty in `BuildEnvironmentVariables.plist` |
+| "Build Environment variables not set" | `Secret`, `Issuer` or `Environment` is empty in `BuildEnvironmentVariables.plist` |
 | "Operator token invalid" | The API rejected the request. Check `Secret`, `Issuer` and `Environment`, and that the test patron exists for your operator |
 | The app closes when you tap the launch button | `Secret` is not a valid Base64 string |
 | After approving in the bank's app, the patron stays in the bank's app | The Universal Link is not working: check the three values match your association file, and that it is served at `/.well-known/apple-app-site-association` |
