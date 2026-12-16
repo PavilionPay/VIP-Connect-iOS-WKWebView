@@ -8,7 +8,6 @@
 
 /* Begin PBXBuildFile section */
 		141050E3AEFDAE9C79C3BD21 /* VIPConnectWKWebViewApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A50E64FB6FD80DB7D9B5CCBA /* VIPConnectWKWebViewApp.swift */; };
-		4FE7354816C41E4B042DB514 /* BuildEnvironmentVariables.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3A11A1793BAA9EC36F4E54B3 /* BuildEnvironmentVariables.plist */; };
 		7B18544473D9F57968581988 /* VIPConnectWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 446EB08F0AA904CF9B822CF1 /* VIPConnectWebView.swift */; };
 		D8F2EEDFBD0CEA096B144DF7 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9776FF5E0297F9D683883A29 /* ContentView.swift */; };
 		E6C7BB7B60808B7FB2D11A4B /* OperatorServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B83E9EFE541FB0BDD2B96C2C /* OperatorServer.swift */; };
@@ -17,7 +16,6 @@
 
 /* Begin PBXFileReference section */
 		2DE262DB0F059B18357492D1 /* VIPConnectWKWebView.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = VIPConnectWKWebView.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		3A11A1793BAA9EC36F4E54B3 /* BuildEnvironmentVariables.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = BuildEnvironmentVariables.plist; sourceTree = "<group>"; };
 		446EB08F0AA904CF9B822CF1 /* VIPConnectWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VIPConnectWebView.swift; sourceTree = "<group>"; };
 		533584DFDD5A80F58F9CAA8B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		5E1E263C4FC77A7C29605C89 /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
@@ -42,7 +40,6 @@
 			isa = PBXGroup;
 			children = (
 				5E1E263C4FC77A7C29605C89 /* AppConfig.swift */,
-				3A11A1793BAA9EC36F4E54B3 /* BuildEnvironmentVariables.plist */,
 				9776FF5E0297F9D683883A29 /* ContentView.swift */,
 				533584DFDD5A80F58F9CAA8B /* Info.plist */,
 				B83E9EFE541FB0BDD2B96C2C /* OperatorServer.swift */,
@@ -129,7 +126,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				4FE7354816C41E4B042DB514 /* BuildEnvironmentVariables.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

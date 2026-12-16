@@ -125,15 +125,16 @@ The sample creates a real session on your operator with fixed test data, so it n
 
 1. Clone this repository and open `VIPConnectWKWebView.xcodeproj` in Xcode.
 2. Set your bundle ID, team and bank-return link, and publish your association file, as in [Configure your app](#configure-your-app).
-3. Open `VIPConnectWKWebView/BuildEnvironmentVariables.plist` and fill in `Secret` and `Issuer`. `Environment` is already set to `cert`:
+3. Copy `Config/Local.xcconfig.example` to `Config/Local.xcconfig` and fill in `VIP_SECRET` and `VIP_ISSUER`. `VIP_ENVIRONMENT`
+   is already set to `cert`. Git ignores `Config/Local.xcconfig`, so your values are never committed:
 
-   | Field | Value |
+   | Setting | Value |
    |---|---|
-   | `Secret` | Your operator's JWT Secret, exactly as provided (a Base64 string) |
-   | `Issuer` | Your operator's JWT Issuer |
-   | `Environment` | `cert` (already filled in). The app calls `https://<Environment>.api-gaming.paviliononline.io/sdk` |
+   | `VIP_SECRET` | Your operator's JWT Secret, exactly as provided (a Base64 string) |
+   | `VIP_ISSUER` | Your operator's JWT Issuer |
+   | `VIP_ENVIRONMENT` | `cert` (already set). The app calls `https://<VIP_ENVIRONMENT>.api-gaming.paviliononline.io/sdk` |
 
-   Do not commit this file with your values in it.
+   An xcconfig file treats `//` as the start of a comment. If your Secret contains `//`, write each one as `/$()/`.
 4. If you are not using the built-in test patron, replace its values in `OperatorServer.swift`.
 5. Choose the `VIPConnectWKWebView` scheme and your iPhone, then run the app.
 6. Tap **Launch VIP Connect**, add a bank account and make a deposit.
@@ -142,11 +143,11 @@ The sample creates a real session on your operator with fixed test data, so it n
 
 | What you see | Cause |
 |---|---|
-| "Build Environment variables not set" | `Secret`, `Issuer` or `Environment` is empty in `BuildEnvironmentVariables.plist` |
-| "Operator token invalid" | The API rejected the operator token (HTTP 401 or 403). Check `Secret`, `Issuer` and `Environment` |
+| "Build Environment variables not set" | `VIP_SECRET`, `VIP_ISSUER` or `VIP_ENVIRONMENT` is empty. Check `Config/Local.xcconfig`, then rebuild |
+| "Operator token invalid" | The API rejected the operator token (HTTP 401 or 403). Check `VIP_SECRET`, `VIP_ISSUER` and `VIP_ENVIRONMENT` |
 | "Session could not be created" | The API rejected the request for another reason. The Xcode console shows the HTTP status and the API's response. With **Existing patron**, check that the test patron exists for your operator |
 | "No enrolled patron was found for that test SSN" | The account lookup found no patron for that SSN for your operator in this environment. Check the SSN, and that it was issued for this environment |
-| The app closes when you tap the launch button | `Secret` is not a valid Base64 string |
+| "VIP_SECRET is not a valid Base64 string" | The Secret was mistyped, or it contains `//` and was cut short there. Write each `//` as `/$()/` |
 | After approving in the bank's app, the patron stays in the bank's app | The Universal Link is not working: check the three values match your association file, and that it is served at `/.well-known/apple-app-site-association` |
 | A "404 Not Found" page after the bank sign-in | `VIP_BANK_RETURN_HOST` or `VIP_BANK_RETURN_PATH` differs from the link VIP Connect was given |
 
