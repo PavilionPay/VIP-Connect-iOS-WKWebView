@@ -14,7 +14,7 @@ More instructions about the VIP Connect SDK can be found in our [main documentat
 | Host | Sample | When to use it |
 |---|---|---|
 | `ASWebAuthenticationSession` | [VIP-Connect-iOS-Example](https://github.com/PavilionPay/VIP-Connect-iOS-Example) | **Recommended.** Works with both bank-connection providers |
-| `WKWebView` | This repository | **Not recommended.** Only if your app cannot use a browser session. Tested with Finicity only |
+| `WKWebView` | This repository | **Strongly not recommended.** Only if your app cannot use a browser session at all. Tested with Finicity only |
 
 Read these limits before you choose a `WKWebView`:
 
@@ -174,7 +174,14 @@ Each function sets a 10.00 deposit, a new
 
 ## What was tested
 
-TBD: filled in after the device runs.
+Pavilion ran this sample on an iPhone against the `cert` test environment on 2026-12-16, with Finicity's OAuth test bank. VIP Connect
+opened in the `WKWebView`, the bank's sign-in window opened and closed, and the flow ran with no errors.
+
+Not tested in this sample:
+
+- **Plaid.** Use the [`ASWebAuthenticationSession` sample](https://github.com/PavilionPay/VIP-Connect-iOS-Example) if your operator is on Plaid.
+- **Returning from a bank's own app** through the bank-return link.
+- **Withdrawals**, and any real (non-test) bank. Test your patrons' main banks before you ship.
 
 ## Building your own app
 
